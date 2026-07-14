@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Settings</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="app">
+    <aside class="sidebar">
+      <div class="sidebar-header">
+        <div class="logo">⚙</div>
+        <h1>Settings</h1>
+      </div>
+      <nav class="nav" aria-label="Settings sections">
+        <button type="button" class="nav-item active" data-section="profile">
+          <span class="nav-icon">👤</span>
+          Profile
+        </button>
+        <button type="button" class="nav-item" data-section="notifications">
+          <span class="nav-icon">🔔</span>
+          Notifications
+        </button>
+        <button type="button" class="nav-item" data-section="privacy">
+          <span class="nav-icon">🔒</span>
+          Privacy
+        </button>
+        <button type="button" class="nav-item" data-section="appearance">
+          <span class="nav-icon">🎨</span>
+          Appearance
+        </button>
+      </nav>
+    </aside>
+
+    <main class="main">
+      <header class="page-header">
+        <div>
+          <h2 id="section-title">Profile</h2>
+          <p id="section-description">Manage your personal information and account details.</p>
+        </div>
+        <div class="header-actions">
+          <button type="button" class="btn btn-ghost" id="reset-btn">Reset</button>
+          <button type="button" class="btn btn-primary" id="save-btn">Save changes</button>
+        </div>
+      </header>
+
+      <form id="settings-form" novalidate>
+        <!-- Profile -->
+        <section class="form-section active" id="section-profile" data-title="Profile" data-description="Manage your personal information and account details.">
+          <div class="card">
+            <h3 class="card-title">Personal information</h3>
+            <div class="form-grid">
+              <div class="field">
+                <label for="fullName">Full name</label>
+                <input type="text" id="fullName" name="fullName" placeholder="Jane Doe" required minlength="2">
+                <span class="error-msg" data-for="fullName"></span>
+              </div>
+              <div class="field">
+                <label for="email">Email address</label>
+                <input type="email" id="email" name="email" placeholder="jane@example.com" required>
+                <span class="error-msg" data-for="email"></span>
+              </div>
+              <div class="field">
+                <label for="username">Username</label>
+                <input type="text" id="username" name="username" placeholder="janedoe" pattern="^[a-zA-Z0-9_]{3,20}$">
+                <span class="hint">3–20 characters, letters, numbers, and underscores only.</span>
+                <span class="error-msg" data-for="username"></span>
+              </div>
+              <div class="field">
+                <label for="bio">Bio</label>
+                <textarea id="bio" name="bio" rows="3" placeholder="Tell us a little about yourself…" maxlength="200"></textarea>
+                <span class="char-count"><span id="bio-count">0</span>/200</span>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Notifications -->
+        <section class="form-section" id="section-notifications" data-title="Notifications" data-description="Choose how and when you want to be notified.">
+          <div class="card">
+            <h3 class="card-title">Email notifications</h3>
+            <ul class="toggle-list">
+              <li class="toggle-item">
+                <div class="toggle-info">
+                  <span class="toggle-label">Product updates</span>
+                  <span class="toggle-desc">News about features and improvements.</span>
+                </div>
+                <label class="switch">
+                  <input type="checkbox" name="notifyProduct" checked>
+                  <span class="slider"></span>
+                </label>
+              </li>
+              <li class="toggle-item">
+                <div class="toggle-info">
+                  <span class="toggle-label">Security alerts</span>
+                  <span class="toggle-desc">Important account and login activity.</span>
+                </div>
+                <label class="switch">
+                  <input type="checkbox" name="notifySecurity" checked>
+                  <span class="slider"></span>
+                </label>
+              </li>
+              <li class="toggle-item">
+                <div class="toggle-info">
+                  <span class="toggle-label">Marketing emails</span>
+                  <span class="toggle-desc">Tips, offers, and promotional content.</span>
+                </div>
+                <label class="switch">
+                  <input type="checkbox" name="notifyMarketing">
+                  <span class="slider"></span>
+                </label>
+              </li>
+            </ul>
+          </div>
+
+          <div class="card">
+            <h3 class="card-title">Push notifications</h3>
+            <ul class="toggle-list">
+              <li class="toggle-item">
+                <div class="toggle-info">
+                  <span class="toggle-label">Comments & mentions</span>
+                  <span class="toggle-desc">When someone interacts with your content.</span>
+                </div>
+                <label class="switch">
+                  <input type="checkbox" name="pushComments" checked>
+                  <span class="slider"></span>
+                </label>
+              </li>
+              <li class="toggle-item">
+                <div class="toggle-info">
+                  <span class="toggle-label">Weekly digest</span>
+                  <span class="toggle-desc">A summary of activity once a week.</span>
+                </div>
+                <label class="switch">
+                  <input type="checkbox" name="pushDigest">
+                  <span class="slider"></span>
+                </label>
+              </li>
+            </ul>
+          </div>
+        </section>
+
+        <!-- Privacy -->
+        <section class="form-section" id="section-privacy" data-title="Privacy" data-description="Control your visibility and data sharing preferences.">
+          <div class="card">
+            <h3 class="card-title">Profile visibility</h3>
+            <div class="form-grid">
+              <div class="field">
+                <label for="profileVisibility">Who can see your profile</label>
+                <select id="profileVisibility" name="profileVisibility">
+                  <option value="public">Everyone</option>
+                  <option value="members" selected>Members only</option>
+                  <option value="private">Only me</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="searchIndexing">Search engine indexing</label>
+                <select id="searchIndexing" name="searchIndexing">
+                  <option value="allow">Allow indexing</option>
+                  <option value="disallow" selected>Disallow indexing</option>
+                </select>
+              </div>
+            </div>
+          </div>
+
+          <div class="card">
+            <h3 class="card-title">Data & activity</h3>
+            <ul class="toggle-list">
+              <li class="toggle-item">
+                <div class="toggle-info">
+                  <span class="toggle-label">Show online status</span>
+                  <span class="toggle-desc">Let others see when you're active.</span>
+                </div>
+                <label class="switch">
+                  <input type="checkbox" name="showOnline" checked>
+                  <span class="slider"></span>
+                </label>
+              </li>
+              <li class="toggle-item">
+                <div class="toggle-info">
+                  <span class="toggle-label">Analytics sharing</span>
+                  <span class="toggle-desc">Help improve the product with anonymous usage data.</span>
+                </div>
+                <label class="switch">
+                  <input type="checkbox" name="analyticsSharing">
+                  <span class="slider"></span>
+                </label>
+              </li>
+            </ul>
+          </div>
+        </section>
+
+        <!-- Appearance -->
+        <section class="form-section" id="section-appearance" data-title="Appearance" data-description="Customize how the app looks and feels.">
+          <div class="card">
+            <h3 class="card-title">Theme</h3>
+            <div class="theme-options" role="radiogroup" aria-label="Theme selection">
+              <label class="theme-option">
+                <input type="radio" name="theme" value="light" checked>
+                <span class="theme-preview theme-light">
+                  <span class="theme-dot"></span>
+                  Light
+                </span>
+              </label>
+              <label class="theme-option">
+                <input type="radio" name="theme" value="dark">
+                <span class="theme-preview theme-dark">
+                  <span class="theme-dot"></span>
+                  Dark
+                </span>
+              </label>
+              <label class="theme-option">
+                <input type="radio" name="theme" value="system">
+                <span class="theme-preview theme-system">
+                  <span class="theme-dot"></span>
+                  System
+                </span>
+              </label>
+            </div>
+          </div>
+
+          <div class="card">
+            <h3 class="card-title">Display</h3>
+            <div class="form-grid">
+              <div class="field">
+                <label for="fontSize">Font size</label>
+                <select id="fontSize" name="fontSize">
+                  <option value="small">Small</option>
+                  <option value="medium" selected>Medium</option>
+                  <option value="large">Large</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="language">Language</label>
+                <select id="language" name="language">
+                  <option value="en" selected>English</option>
+                  <option value="es">Español</option>
+                  <option value="fr">Français</option>
+                  <option value="de">Deutsch</option>
+                </select>
+              </div>
+            </div>
+          </div>
+        </section>
+      </form>
+    </main>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="script.js"></script>
+</body>
+</html>
